@@ -184,7 +184,10 @@ A aplicação utiliza uma organização modular com separação entre inicializa
 
 As funcionalidades futuras devem ser organizadas por domínio, evitando camadas, diretórios e abstrações sem necessidade comprovada.
 
-As responsabilidades dos diretórios, convenções de nomenclatura, organização por funcionalidade e diretrizes arquiteturais estão documentadas em [Documentação de Arquitetura Frontend](docs/architecture.md).
+A documentação técnica do projeto está dividida em:
+
+- [Documentação de Arquitetura Frontend](docs/architecture.md) — responsabilidades dos diretórios, convenções de nomenclatura, organização por funcionalidade e diretrizes arquiteturais.
+- [Controle de Versão e Processo de Releases](docs/versionamento.md) — fluxo de branches, commits, Pull Requests, gerenciamento de dependências com npm, versionamento semântico e publicação de releases.
 
 ## Qualidade e padrões técnicos
 
