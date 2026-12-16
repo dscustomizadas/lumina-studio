@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 function ValidationPage() {
   return (
     <motion.main
-      className="page"
+      className="page flex min-h-screen flex-col items-center justify-center gap-4 p-6"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
@@ -19,7 +19,7 @@ function ValidationPage() {
         integrados com sucesso.
       </p>
 
-      <Link to="/" className="navigation-link">
+      <Link to="/" className="navigation-link inline-flex items-center gap-2">
         Voltar ao início
         <ArrowRight size={18} />
       </Link>
