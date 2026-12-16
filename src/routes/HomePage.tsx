@@ -5,18 +5,31 @@ import Services from '../features/landing/components/sections/Services'
 import Portfolio from '../features/landing/components/sections/Portfolio'
 import Testimonials from '../features/landing/components/sections/Testimonials'
 import Contact from '../features/landing/components/sections/Contact'
+import ScrollReveal from '../features/landing/components/ScrollReveal'
 
 function HomePage() {
   return (
     <>
       <Header />
       <main>
-        <Hero />
-        <About />
-        <Services />
-        <Portfolio />
-        <Testimonials />
-        <Contact />
+        <ScrollReveal>
+          <Hero />
+        </ScrollReveal>
+        <ScrollReveal>
+          <About />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Services />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Portfolio />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Testimonials />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Contact />
+        </ScrollReveal>
       </main>
     </>
   )

@@ -25,7 +25,7 @@ function Services() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           {services.map((service) => (
             <li key={service.number} className="h-full">
-              <Card className="h-full !border-[#191919] !bg-[#191919] !text-[#F5F1E9]">
+              <Card className="h-full !border-[#191919] !bg-[#191919] !text-[#F5F1E9] motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-md motion-reduce:transition-none">
                 <div className="flex h-full flex-col">
                   <span
                     aria-hidden="true"
