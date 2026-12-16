@@ -12,6 +12,16 @@ A arquitetura deve facilitar a manutenção, a localização de responsabilidade
     ├── app/
     │   └── App.tsx
     ├── assets/
+    ├── components/
+    │   └── ui/
+    │       ├── Button.tsx
+    │       ├── Card.tsx
+    │       └── Container.tsx
+    ├── features/
+    │   └── landing/
+    │       ├── components/
+    │       │   └── sections/
+    │       └── content/
     ├── routes/
     │   ├── HomePage.tsx
     │   └── ValidationPage.tsx
@@ -20,39 +30,38 @@ A arquitetura deve facilitar a manutenção, a localização de responsabilidade
     │   └── global.css
     └── main.tsx
 
+A árvore indica os locais de organização. Cada diretório específico deve ser incluído junto à primeira implementação concreta; não criar arquivos artificiais para representar diretórios vazios.
+
 ## 3. Responsabilidades
 
 | Diretório/arquivo | Responsabilidade |
 | --- | --- |
 | app/ | Composição da aplicação e configuração das rotas. |
 | assets/ | Imagens, fontes e outros recursos estáticos. |
+| components/ui/ | Componentes visuais compartilhados pela aplicação. |
+| features/ | Funcionalidades organizadas por domínio. |
 | routes/ | Páginas disponibilizadas pela navegação. |
 | styles/ | Estilos globais e estilos específicos da aplicação. |
 | main.tsx | Ponto de entrada e inicialização do React. |
 
 ## 4. Organização por funcionalidade
 
-Novas funcionalidades devem ser organizadas preferencialmente por domínio ou responsabilidade.
+Funcionalidades específicas devem ser organizadas por domínio dentro de `src/features/`.
 
-Quando uma funcionalidade apresentar componentes, regras, hooks ou serviços próprios, poderá ser criada em features/.
+Na landing page, componentes de seção, conteúdo demonstrativo estático e tipos específicos da funcionalidade pertencem a `src/features/landing/`:
 
-Exemplo ilustrativo:
+    src/features/landing/
+    ├── components/
+    │   └── sections/
+    ├── content/
+    └── types/  # criar somente quando houver tipos específicos concretos
 
-    src/
-    └── features/
-        └── projects/
-            ├── components/
-            ├── hooks/
-            ├── services/
-            ├── types/
-            └── index.ts
-
-A estrutura deve ser criada conforme a necessidade real. Não devem ser criados diretórios ou arquivos vazios apenas para antecipar funcionalidades.
+Criar diretórios conforme a implementação concreta exigir. Não adicionar arquivos artificiais para representar diretórios vazios, nem antecipar serviços, hooks, providers ou outras camadas sem necessidade comprovada.
 
 ### Tipos e fixtures
 
-- Tipos específicos de uma funcionalidade devem permanecer próximos ao domínio correspondente, dentro de `features/`.
-- Tipos compartilhados entre funcionalidades podem ser organizados em `src/types/`, quando houver necessidade real.
+- Tipos específicos da landing devem permanecer em `src/features/landing/types/`, criando esse diretório somente quando existirem tipos concretos que justifiquem sua organização.
+- Tipos compartilhados entre funcionalidades podem ser organizados em `src/types/` somente quando houver compartilhamento real.
 - Fixtures específicos devem permanecer junto à funcionalidade que os utiliza.
 - Fixtures compartilhados podem ser organizados em `src/data/fixtures/`, somente quando houver compartilhamento concreto.
 - Não criar diretórios antecipadamente sem arquivos ou responsabilidades que justifiquem sua existência.
@@ -64,8 +73,8 @@ A estrutura deve ser criada conforme a necessidade real. Não devem ser criados 
 Responsável pela apresentação visual, interação com o usuário e composição dos componentes.
 
 - Páginas ficam em routes/.
-- Componentes específicos ficam próximos de suas funcionalidades.
-- Componentes compartilhados poderão ficar em components/.
+- Componentes específicos ficam próximos de suas funcionalidades, dentro de `src/features/<domínio>/`.
+- Componentes visuais compartilhados ficam em `src/components/ui/` e devem ter reutilização real ou responsabilidade comum claramente identificada.
 
 ### Aplicação e navegação
 
@@ -107,11 +116,9 @@ O projeto atualmente é exclusivamente frontend e não possui backend ou persist
 
 ## 7. Componentes compartilhados
 
-Componentes compartilhados devem ser criados somente quando houver reutilização real ou responsabilidade comum claramente identificada.
+Componentes compartilhados devem ser criados somente quando houver reutilização real ou responsabilidade comum claramente identificada e ficam em `src/components/ui/`.
 
-A pasta components/ui/ poderá abrigar componentes visuais reutilizáveis.
-
-A pasta components/layout/ poderá abrigar estruturas compartilhadas de composição visual.
+Estruturas compartilhadas de composição visual poderão ficar em `src/components/layout/` quando houver necessidade concreta.
 
 Padrões técnicos compartilhados não devem impor identidade visual, tema ou estilo obrigatório aos produtos que adotarem esta fundação.
 
@@ -121,16 +128,15 @@ Os seguintes diretórios poderão ser introduzidos quando houver necessidade con
 
 | Diretório | Finalidade |
 | --- | --- |
-| components/ui/ | Componentes visuais reutilizáveis. |
-| components/layout/ | Estruturas compartilhadas de layout. |
-| features/ | Funcionalidades organizadas por domínio. |
-| data/ | Fontes e estruturas de dados. |
-| services/ | Integrações e serviços compartilhados. |
-| hooks/ | Hooks compartilhados entre funcionalidades. |
-| lib/ | Configurações e adaptadores de bibliotecas. |
-| app/providers/ | Providers globais da aplicação. |
+| components/layout/ | Estruturas compartilhadas de layout, quando necessárias. |
+| `features/<domínio>/` | Componentes, conteúdo e regras específicos de uma funcionalidade. |
+| data/ | Fontes de dados compartilhadas, quando houver compartilhamento concreto. |
+| services/ | Integrações e serviços compartilhados, quando necessários. |
+| hooks/ | Hooks compartilhados entre funcionalidades, quando necessários. |
+| lib/ | Configurações e adaptadores de bibliotecas, quando necessários. |
+| app/providers/ | Providers globais, quando necessários. |
 
-Esses diretórios não devem ser criados antecipadamente sem implementação que justifique sua existência.
+Criar qualquer um desses diretórios somente quando uma implementação concreta justificar sua responsabilidade. Não criar arquivos vazios ou camadas antecipadamente.
 
 ## 9. Princípios arquiteturais
 
