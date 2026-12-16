@@ -148,16 +148,23 @@ docs: atualizar instruções de instalação
 
 Os commits devem ser objetivos e descrever claramente a alteração realizada.
 
-## Estrutura inicial
+## Estrutura do projeto
 
 ```text
 lumina-studio/
+├── docs/
+│   └── architecture.md
 ├── public/
 ├── src/
+│   ├── app/
+│   │   └── App.tsx
 │   ├── assets/
-│   ├── App.tsx
-│   ├── App.css
-│   ├── index.css
+│   ├── routes/
+│   │   ├── HomePage.tsx
+│   │   └── ValidationPage.tsx
+│   ├── styles/
+│   │   ├── app.css
+│   │   └── global.css
 │   └── main.tsx
 ├── eslint.config.js
 ├── index.html
@@ -168,6 +175,14 @@ lumina-studio/
 ├── tsconfig.node.json
 └── vite.config.ts
 ```
+
+## Arquitetura frontend
+
+A aplicação utiliza uma organização modular com separação entre inicialização, composição da aplicação, páginas e estilos.
+
+As funcionalidades futuras devem ser organizadas por domínio, evitando camadas, diretórios e abstrações sem necessidade comprovada.
+
+As responsabilidades dos diretórios, convenções de nomenclatura, organização por funcionalidade e diretrizes arquiteturais estão documentadas em [Documentação de Arquitetura Frontend](docs/architecture.md).
 
 ## Qualidade e padrões técnicos
 
