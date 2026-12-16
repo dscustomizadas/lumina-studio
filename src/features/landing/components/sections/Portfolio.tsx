@@ -82,7 +82,7 @@ function Portfolio() {
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {portfolioProjects.map((project) => (
             <li key={project.name} className="h-full">
-              <Card className="h-full !bg-[#F5F1E9]">
+              <Card className="h-full !bg-[#F5F1E9] motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-md motion-reduce:transition-none">
                 <article>
                   <ProjectPreview project={project} />
                   <p className="mt-6 text-sm font-semibold tracking-[0.1em] text-[#4B55D9]">

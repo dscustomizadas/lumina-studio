@@ -100,7 +100,7 @@ function Contact() {
   }
 
   const inputClassName = (field: ContactField) =>
-    `mt-2 min-h-12 w-full rounded-lg border bg-[#F5F1E9] px-4 py-3 text-base text-[#191919] placeholder:text-[#191919]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9] ${
+    `mt-2 min-h-12 w-full rounded-lg border bg-[#F5F1E9] px-4 py-3 text-base text-[#191919] placeholder:text-[#191919]/60 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9] motion-reduce:transition-none ${
       errors[field] ? 'border-[#191919]' : 'border-[#191919]/30'
     }`
 

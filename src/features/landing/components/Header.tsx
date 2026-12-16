@@ -52,7 +52,7 @@ function Header() {
         <a
           href="#top"
           onClick={handleNavigation}
-          className="shrink-0 text-xl font-semibold tracking-tight text-[#191919] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9]"
+          className="shrink-0 text-xl font-semibold tracking-tight text-[#191919] transition-colors duration-200 hover:text-[#4B55D9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9] motion-reduce:transition-none"
           aria-label="Lumina Studio — início"
         >
           Lumina <span className="font-normal">Studio</span>
@@ -64,7 +64,7 @@ function Header() {
               key={href}
               href={href}
               onClick={handleNavigation}
-              className="text-sm font-medium text-[#191919] transition-colors hover:text-[#4B55D9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9]"
+              className="text-sm font-medium text-[#191919] transition-colors duration-200 hover:text-[#4B55D9] active:text-[#4B55D9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9] motion-reduce:transition-none"
             >
               {label}
             </a>
@@ -74,7 +74,7 @@ function Header() {
         <a
           href="#contato"
           onClick={handleNavigation}
-          className="hidden min-h-12 items-center justify-center rounded-lg bg-[#FF5B4D] px-5 py-3 font-semibold text-[#191919] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9] lg:inline-flex"
+          className="hidden min-h-12 items-center justify-center rounded-lg bg-[#FF5B4D] px-5 py-3 font-semibold text-[#191919] transition-[filter] duration-150 hover:brightness-95 active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9] motion-reduce:transition-none lg:inline-flex"
         >
           Vamos conversar
         </a>
@@ -82,7 +82,7 @@ function Header() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="inline-flex size-12 items-center justify-center rounded-lg text-[#191919] transition-colors hover:bg-[#191919]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9] lg:hidden"
+          className="inline-flex size-12 items-center justify-center rounded-lg text-[#191919] transition-colors duration-150 hover:bg-[#191919]/5 active:bg-[#191919]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9] motion-reduce:transition-none lg:hidden"
           aria-label={isMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
@@ -108,7 +108,7 @@ function Header() {
               key={href}
               href={href}
               onClick={handleNavigation}
-              className="rounded-lg px-3 py-3 font-medium text-[#191919] hover:bg-[#191919]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9]"
+              className="rounded-lg px-3 py-3 font-medium text-[#191919] transition-colors duration-150 hover:bg-[#191919]/5 active:bg-[#191919]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B55D9] motion-reduce:transition-none"
             >
               {label}
             </a>
@@ -116,7 +116,7 @@ function Header() {
           <a
             href="#contato"
             onClick={handleNavigation}
-            className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#FF5B4D] px-5 py-3 font-semibold text-[#191919] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9]"
+            className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#FF5B4D] px-5 py-3 font-semibold text-[#191919] transition-[filter] duration-150 hover:brightness-95 active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B55D9] motion-reduce:transition-none"
           >
             Vamos conversar
           </a>
