@@ -9,6 +9,9 @@ O projeto tem como objetivo demonstrar boas práticas de desenvolvimento fronten
 - React 19
 - TypeScript 6
 - Vite 8
+- React Router DOM 7 — gerenciamento de rotas e navegação.
+- Lucide React — biblioteca de ícones.
+- Framer Motion — animações declarativas.
 - ESLint 10
 - React Hooks ESLint Plugin
 
@@ -175,6 +178,45 @@ lumina-studio/
 - Dependências mantidas no mínimo necessário.
 - Arquivo `package-lock.json` versionado para garantir consistência na instalação.
 - Arquivo `.gitignore` configurado para excluir dependências instaladas, artefatos de build, caches, arquivos de ambiente e outros arquivos gerados localmente.
+
+## Bibliotecas compartilhadas
+
+### React Router DOM
+
+Utilizar o React Router para gerenciamento das rotas e navegação da aplicação.
+
+- `BrowserRouter`: disponibiliza o contexto de navegação.
+- `Routes` e `Route`: definem as rotas da aplicação.
+- `Link`: realiza navegação entre rotas sem recarregar a página.
+
+As rotas devem ser declaradas conforme a necessidade da aplicação, evitando estruturas antecipadas sem casos de uso concretos.
+
+### Lucide React
+
+Utilizar Lucide React para disponibilizar ícones nos componentes.
+
+Os ícones devem ser importados diretamente dos módulos da biblioteca:
+
+```tsx
+import { ArrowRight } from 'lucide-react'
+```
+
+Priorizar a importação apenas dos ícones utilizados.
+
+### Framer Motion
+
+Utilizar Framer Motion para animações declarativas em componentes React.
+
+A biblioteca disponibiliza componentes como `motion.div` e propriedades como `initial`, `animate` e `transition`.
+
+As animações devem ser aplicadas conforme a necessidade de interface, considerando desempenho e acessibilidade.
+
+### Diretrizes gerais
+
+- Utilizar as bibliotecas diretamente nos componentes.
+- Não criar wrappers ou abstrações genéricas sem necessidade comprovada.
+- Evitar dependências adicionais quando as bibliotecas existentes atenderem ao requisito.
+- Avaliar a necessidade de cada biblioteca antes de ampliar seu uso.
 
 ## Arquitetura e limites do projeto
 
