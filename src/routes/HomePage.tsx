@@ -4,6 +4,7 @@ import About from '../features/landing/components/sections/About'
 import Services from '../features/landing/components/sections/Services'
 import Portfolio from '../features/landing/components/sections/Portfolio'
 import Testimonials from '../features/landing/components/sections/Testimonials'
+import Contact from '../features/landing/components/sections/Contact'
 
 function HomePage() {
   return (
@@ -15,6 +16,7 @@ function HomePage() {
         <Services />
         <Portfolio />
         <Testimonials />
+        <Contact />
       </main>
     </>
   )
