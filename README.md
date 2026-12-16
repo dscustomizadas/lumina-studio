@@ -9,32 +9,42 @@ O projeto tem como objetivo demonstrar boas práticas de desenvolvimento fronten
 - React 19
 - TypeScript 6
 - Vite 8
-- ESLint
+- ESLint 10
 - React Hooks ESLint Plugin
 
 ## Requisitos
 
-- Node.js compatível com Vite 8
-- npm
+- Node.js 20.19.0 ou superior na série 20, ou 22.12.0 ou superior.
+- npm.
+- Git.
+
+A versão do Node.js deve respeitar os requisitos de compatibilidade do Vite 8.
 
 ## Instalação
 
-Clone o repositório e acesse a pasta do projeto:
+Clone o repositório:
 
 ```bash
-git clone git@github-dscustomizadas:dscustomizadas/lumina-studio.git
+git clone https://github.com/dscustomizadas/lumina-studio.git
+```
+
+Acesse a pasta do projeto:
+
+```bash
 cd lumina-studio
 ```
 
 Instale as dependências:
 
 ```bash
-npm install
+npm ci
 ```
+
+O comando `npm ci` utiliza o `package-lock.json` para instalar as dependências de maneira reproduzível.
 
 ## Desenvolvimento
 
-Inicie o servidor local:
+Inicie o servidor de desenvolvimento:
 
 ```bash
 npm run dev
@@ -44,13 +54,17 @@ Por padrão, a aplicação estará disponível em:
 
 http://localhost:5173/
 
-## Verificações
+## Verificações e build
 
-Execute o ESLint:
+### Lint
+
+Execute a análise estática do código:
 
 ```bash
 npm run lint
 ```
+
+### Build
 
 Gere a versão de produção:
 
@@ -58,11 +72,78 @@ Gere a versão de produção:
 npm run build
 ```
 
-Visualize a versão compilada:
+O processo executa a verificação de tipos do TypeScript e, em seguida, gera os arquivos de produção.
+
+Os arquivos compilados são disponibilizados no diretório `dist/`.
+
+### Preview
+
+Após gerar o build, visualize a versão compilada:
 
 ```bash
 npm run preview
 ```
+
+## Versionamento e fluxo Git
+
+O projeto utiliza um fluxo Git baseado em três níveis de integração:
+
+- `main`: branch principal, destinada às versões estáveis.
+- `development`: branch de integração das funcionalidades.
+- Branches de Issues: branches temporárias utilizadas no desenvolvimento de tarefas específicas.
+
+### Convenção de branches
+
+As branches de trabalho devem seguir o padrão:
+
+```text
+nome-do-projeto/nome-da-issue
+```
+
+Exemplo:
+
+```text
+fundacao-tecnica/dia-51
+```
+
+Os nomes devem utilizar letras minúsculas e kebab-case.
+
+### Fluxo de desenvolvimento
+
+1. Atualizar a branch `development`.
+2. Criar uma branch da Issue a partir de `development`.
+3. Implementar e validar as alterações.
+4. Publicar a branch no repositório remoto.
+5. Abrir um Pull Request da branch da Issue para `development`.
+6. Realizar a revisão e integrar as alterações.
+7. Excluir a branch da Issue após a integração.
+8. Quando houver uma entrega estável, abrir um Pull Request de `development` para `main`.
+
+Branches de Issues não devem ser mantidas após a integração, evitando o acúmulo de branches sem utilização.
+
+### Padrão de commits
+
+As mensagens de commit devem utilizar prefixos que identifiquem a natureza da alteração:
+
+| Prefixo | Finalidade |
+| --- | --- |
+| `feat` | Implementação de novas funcionalidades. |
+| `fix` | Correção de erros. |
+| `style` | Alterações de formatação ou estilo sem mudança de comportamento. |
+| `refactor` | Reestruturação interna sem alteração funcional. |
+| `docs` | Alterações na documentação. |
+
+Exemplos:
+
+```text
+feat: adicionar seção de serviços
+fix: corrigir comportamento do menu mobile
+style: ajustar espaçamento dos componentes
+refactor: reorganizar componentes da página inicial
+docs: atualizar instruções de instalação
+```
+
+Os commits devem ser objetivos e descrever claramente a alteração realizada.
 
 ## Estrutura inicial
 
@@ -85,19 +166,37 @@ lumina-studio/
 └── vite.config.ts
 ```
 
-## Qualidade e padrões
+## Qualidade e padrões técnicos
 
-- TypeScript com `strict: true`.
-- Análise estática com ESLint.
+- TypeScript configurado com `strict: true`.
+- Análise estática de código utilizando ESLint.
 - Separação entre componentes, estilos e inicialização da aplicação.
 - Build de produção com verificação de tipos.
 - Dependências mantidas no mínimo necessário.
+- Arquivo `package-lock.json` versionado para garantir consistência na instalação.
+- Arquivo `.gitignore` configurado para excluir dependências instaladas, artefatos de build, caches, arquivos de ambiente e outros arquivos gerados localmente.
 
-## Escopo
+## Arquitetura e limites do projeto
 
-Projeto demonstrativo frontend, sem backend, APIs próprias ou banco de dados.
+O Lumina Studio é uma aplicação exclusivamente frontend nesta versão.
 
-Os dados e conteúdos utilizados na aplicação são fictícios.
+Estão fora do escopo arquitetural atual:
+
+- Backend próprio.
+- APIs próprias.
+- Banco de dados.
+- Persistência de dados em servidor.
+- Serviços próprios de autenticação e processamento que dependam de backend.
+
+Os dados e conteúdos utilizados na aplicação são fictícios e destinados à demonstração da interface.
+
+Eventuais integrações futuras deverão ser avaliadas e documentadas antes de sua implementação.
+
+## Escopo de infraestrutura
+
+Esta fundação contempla o ambiente de desenvolvimento, versionamento e qualidade do código.
+
+A configuração de deploy e publicação em produção não faz parte deste escopo.
 
 ## Status
 
