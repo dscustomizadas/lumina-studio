@@ -1,0 +1,39 @@
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.page h1 {
+  margin-bottom: 16px;
+}
+
+.page p {
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.navigation-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  background: #6d28d9;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.navigation-link:hover {
+  background: #5b21b6;
+}
+
+.navigation-link:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 4px;
+}
