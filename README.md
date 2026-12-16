@@ -9,6 +9,8 @@ O projeto tem como objetivo demonstrar boas práticas de desenvolvimento fronten
 - React 19
 - TypeScript 6
 - Vite 8
+- Tailwind CSS 4 — estilização utilitária.
+- @tailwindcss/vite — integração do Tailwind CSS com Vite.
 - React Router DOM 7 — gerenciamento de rotas e navegação.
 - Lucide React — biblioteca de ícones.
 - Framer Motion — animações declarativas.
@@ -228,6 +230,18 @@ Utilizar Framer Motion para animações declarativas em componentes React.
 A biblioteca disponibiliza componentes como `motion.div` e propriedades como `initial`, `animate` e `transition`.
 
 As animações devem ser aplicadas conforme a necessidade de interface, considerando desempenho e acessibilidade.
+
+### Tailwind CSS
+
+Utilizar Tailwind CSS para estilização dos componentes por meio de classes utilitárias.
+
+A integração com Vite é realizada pelo plugin oficial `@tailwindcss/vite`.
+
+- O processamento dos estilos é iniciado por meio de `@import "tailwindcss";` no arquivo `src/styles/global.css`.
+- As classes utilitárias devem ser aplicadas diretamente nos elementos dos componentes.
+- O CSS global deve permanecer restrito a regras fundamentais de inicialização e normalização.
+- Não definir paletas, tipografias ou identidades visuais compartilhadas nesta fundação.
+- Não criar configurações ou abstrações adicionais sem necessidade comprovada.
 
 ### Diretrizes gerais
 
